@@ -117,12 +117,8 @@
                 '';
               });
           mkProvider = import ./extras/package.nix {
-            inherit
-              buildGo
-              lib
-              pkgs
-              version
-              ;
+            inherit lib pkgs version;
+            buildGo = args: (buildGo args).overrideAttrs { inherit (ask) goModules; };
           };
           providerScope = pkgs // {
             inherit mkProvider;
